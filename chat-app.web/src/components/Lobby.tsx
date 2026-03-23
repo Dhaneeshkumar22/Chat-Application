@@ -25,16 +25,17 @@ const Lobby = ({ joinRoom }: LobbyProps) => {
       <span className="lobby__icon">
         <FontAwesomeIcon icon={icon({ name: "arrow-right-to-bracket" })} />
       </span>
-      <h2 className="lobby__heading">ورود به مکالمه</h2>
+      <h2 className="lobby__heading">
+        Login</h2>
       <form className="lobby__frm" onSubmit={onSubmitHandler}>
         <input
           className="lobby__input"
           type="text"
-          placeholder="نام"
+          placeholder="Name"
           onChange={onChangeHandler}
         />
         <button className="lobby__btn" type="submit" disabled={!userName}>
-          تایید
+        اsubmit
         </button>
       </form>
     </div>

@@ -1,43 +1,92 @@
+/* Lobby container */
 .lobby {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 25px;
-  background-color: aliceblue;
-  box-shadow: 0 4px 12px rgb(0 0 0 / 10%);
-  color: #333;
-  padding: 50px;
-  margin: auto;
-  border-radius: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    max-width: 400px;
+    width: 100%;
+
+    padding: 40px 30px;
+    margin: auto;
+
+    border-radius: 20px;
+    background: #ffffff;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    color: #333;
+
+    text-align: center;
 }
 
+/* Icon */
 .lobby__icon {
-  font-size: 3.3rem;
-  display: flex;
+    font-size: 3rem;
+    color: #4f46e5;
 }
 
+/* Form */
 .lobby__frm {
-  display: flex;
-  flex-direction: column;
-  gap: 12.5px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
+/* Input */
 .lobby__input {
-  font: 0.9rem "IRANSans";
-  padding: 5px 10px;
-  border-radius: 5px;
-  outline: none;
-  border: 1px solid #ccc;
+    width: 100%;
+    padding: 10px 12px;
+
+    font-size: 0.9rem;
+    font-family: "Segoe UI", sans-serif;
+
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    outline: none;
+
+    transition: all 0.2s ease;
 }
 
+/* Input focus */
+.lobby__input:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.1);
+}
+
+/* Button */
 .lobby__btn {
-  font: 0.9rem "IRANSans";
-  padding: 5px 10px;
-  border-radius: 5px;
-  border: none;
-  outline: none;
-  background-color: rgb(80 145 255);
-  color: #fff;
-  cursor: pointer;
+    margin-top: 5px;
+    padding: 10px;
+
+    font-size: 0.95rem;
+    font-weight: 500;
+
+    border-radius: 8px;
+    border: none;
+
+    background: #4f46e5;
+    color: #fff;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Hover */
+.lobby__btn:hover {
+    background: #4338ca;
+    transform: translateY(-1px);
+}
+
+/* Click */
+.lobby__btn:active {
+    transform: scale(0.98);
+}
+
+/* Disabled */
+.lobby__btn:disabled {
+    background: #c7c7c7;
+    cursor: not-allowed;
 }

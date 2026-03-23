@@ -39,7 +39,7 @@ const ChatRoom = ({
     <div className="chat">
       <div className="chat__right">
         <div className="chat__right-header">
-          <span className="chat__heading">لیست کاربران</span>
+          <span className="chat__heading">Users</span>
           <div className="toolbar">
             <span className="search-icon" onClick={closeConnection}>
               <FontAwesomeIcon icon={icon({ name: "circle-stop" })} />
@@ -52,7 +52,7 @@ const ChatRoom = ({
       </div>
       <div className="chat__left">
         <div className="chat__left-header">
-          <span className="chat__heading">لیست پیام‌ها</span>
+          <span className="chat__heading">MessageList</span>
         </div>
         <div className="chat__left-main" ref={messageRef}>
           <MessageList messages={messages} />

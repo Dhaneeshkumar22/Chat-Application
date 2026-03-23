@@ -1,70 +1,25 @@
 .app {
-  display: flex;
-  justify-content: center;
-  height: 100vh;
-  font: 0.95rem "IRANSans";
-  background: linear-gradient(
-    270deg,
-    var(--gradient-color1),
-    var(--gradient-color2)
-  );
-  background-size: 400% 400%;
-  -webkit-animation: gradient-animation 5s ease infinite;
-  -moz-animation: gradient-animation 5s ease infinite;
-  -o-animation: gradient-animation 5s ease infinite;
-  animation: gradient-animation 5s ease infinite;
-}
+    position: relative;
 
-@-webkit-keyframes gradient-animation {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
+    display: flex;
+    justify-content: center;
+    align-items: center;
 
-@-moz-keyframes gradient-animation {
-  0% {
-    background-position: 0% 50%;
-  }
+    min-height: 100vh;
+    padding: 20px;
 
-  50% {
-    background-position: 100% 50%;
-  }
+    font-family: "Segoe UI", "IRANSans", sans-serif;
+    font-size: 0.95rem;
 
-  100% {
-    background-position: 0% 50%;
-  }
-}
+    background: linear-gradient(
+        270deg,
+        var(--gradient-color1),
+        var(--gradient-color2),
+        #6366f1
+    );
+    background-size: 300% 300%;
 
-@-o-keyframes gradient-animation {
-  0% {
-    background-position: 0% 50%;
-  }
+    animation: gradientMove 10s ease infinite;
 
-  50% {
-    background-position: 100% 50%;
-  }
-
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-@keyframes gradient-animation {
-  0% {
-    background-position: 0% 50%;
-  }
-
-  50% {
-    background-position: 100% 50%;
-  }
-
-  100% {
-    background-position: 0% 50%;
-  }
+    overflow: hidden;
 }

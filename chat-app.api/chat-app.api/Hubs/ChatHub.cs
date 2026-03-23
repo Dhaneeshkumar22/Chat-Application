@@ -1,6 +1,5 @@
 ﻿using chat_app.api.Entities;
 using Microsoft.AspNetCore.SignalR;
-using chat_app.api.Utils;
 
 namespace chat_app.api.Hubs
 {
@@ -15,7 +14,7 @@ namespace chat_app.api.Hubs
 
         public async Task JoinRoom(string userName)
         {
-            var now = DateTime.Now;
+            var now = DateTime.UtcNow;
 
             _userConnections[Context.ConnectionId] = new UserConnection
             {
@@ -25,65 +24,71 @@ namespace chat_app.api.Hubs
 
             await Clients.All.SendAsync("ReceiveMessage", new
             {
-                from = "پیام سیستم",
-                text = $"کاربر \"{userName}\" به گروه اضافه شد.",
-                sentAt = now.GetPersianFormat(),
+                from = "System",
+                text = $"User \"{userName}\" has joined the chat.",
+                sentAt = now,
                 isIncoming = true
             });
 
             await SendConnectedUsers();
         }
 
-        public override Task OnDisconnectedAsync(Exception? exception)
+        public override async Task OnDisconnectedAsync(Exception? exception)
         {
             if (_userConnections.TryGetValue(Context.ConnectionId, out var userConnection))
             {
                 _userConnections.Remove(Context.ConnectionId);
 
-                Clients.All.SendAsync("ReceiveMessage", new
+                await Clients.All.SendAsync("ReceiveMessage", new
                 {
-                    from = "پیام سیستم",
-                    text = $"کاربر \"{userConnection.Name}\" گروه را ترک کرد.",
-                    sentAt = DateTime.Now.GetPersianFormat(),
+                    from = "System",
+                    text = $"User \"{userConnection.Name}\" has left the chat.",
+                    sentAt = DateTime.UtcNow,
                     isIncoming = true
                 });
 
-                SendConnectedUsers();
+                await SendConnectedUsers();
             }
-            return base.OnDisconnectedAsync(exception);
+
+            await base.OnDisconnectedAsync(exception);
         }
 
         public async Task SendMessage(string message)
         {
             if (_userConnections.TryGetValue(Context.ConnectionId, out var userConnection))
             {
-                var sentAt = DateTime.Now.GetPersianFormat();
+                var now = DateTime.UtcNow;
 
+                // Send to sender
                 await Clients.Caller.SendAsync("ReceiveMessage", new
                 {
                     from = userConnection.Name,
                     text = message,
-                    sentAt,
+                    sentAt = now,
                     isIncoming = false
                 });
+
+                // Send to others
                 await Clients.AllExcept(Context.ConnectionId).SendAsync("ReceiveMessage", new
                 {
                     from = userConnection.Name,
                     text = message,
-                    sentAt,
+                    sentAt = now,
                     isIncoming = true
                 });
             }
         }
 
-        public Task SendConnectedUsers()
+        public async Task SendConnectedUsers()
         {
-            return Clients.All.SendAsync("ReceiveConnectedUsers", _userConnections
-                .Select(u => new
-                {
-                    name = u.Value.Name,
-                    joinedAt = u.Value.JoinedAt.GetPersianFormat()
-                }).OrderByDescending(u => u.joinedAt));
+            var users = _userConnections.Select(u => new
+            {
+                name = u.Value.Name,
+                joinedAt = u.Value.JoinedAt
+            })
+            .OrderByDescending(u => u.joinedAt);
+
+            await Clients.All.SendAsync("ReceiveConnectedUsers", users);
         }
     }
 }

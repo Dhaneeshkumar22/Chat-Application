@@ -28,8 +28,7 @@ function SendMessage({ sendMessage }: SendMessageProps) {
         onChange={onChangeHandler}
         value={message}
         type="text"
-        placeholder="متن پیام"
-      />
+        placeholder="Enter message" />
       <button className="send-message__icon" type="submit" disabled={!message}>
         <FontAwesomeIcon icon={icon({ name: "arrow-left" })} />
       </button>

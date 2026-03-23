@@ -1,52 +1,30 @@
+/* Root design tokens */
 :root {
-  --gradient-color1: rgba(195, 205, 222, 1);
-  --gradient-color2: rgba(182, 199, 226, 1);
-  --chat-background-color: rgba(0, 0, 0, 0.15);
-  --color1: rgba(255, 255, 255, 0.3);
-  --color2: rgba(255, 255, 255, 0.55);
-  --color3: rgba(255, 255, 255, 1);
-  --text-color: #000;
-  --placeholder-color: #333;
-  --border-thick: 1px solid rgba(0, 0, 0, 0.75);
-  --border-thin: 1px solid rgba(0, 0, 0, 0.3);
-}
+    /* Gradient */
+    --gradient-color1: #c3cdde;
+    --gradient-color2: #b6c7e2;
 
-*,
-*::after,
-*::before {
-  -moz-box-sizing: border-box;
-  -webkit-box-sizing: border-box;
-  box-sizing: border-box;
-}
+    /* Glass / surfaces */
+    --chat-background-color: rgba(255, 255, 255, 0.25);
+    --surface-light: rgba(255, 255, 255, 0.3);
+    --surface-strong: rgba(255, 255, 255, 0.55);
 
-body,
-p,
-ul,
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  margin: 0;
-}
+    /* Colors */
+    --primary: #4f46e5;
+    --text-color: #111827;
+    --text-muted: #6b7280;
+    --placeholder-color: #9ca3af;
 
-ul {
-  padding: 0;
-}
+    /* Borders */
+    --border-thin: 1px solid rgba(0, 0, 0, 0.15);
+    --border-thick: 1px solid rgba(0, 0, 0, 0.3);
 
-::-webkit-scrollbar {
-  width: 5px;
-}
+    /* Radius */
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 20px;
 
-::-webkit-scrollbar-track {
-  background: var(--color1);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--color2);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color2);
+    /* Shadow */
+    --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-medium: 0 8px 25px rgba(0, 0, 0, 0.1);
 }
