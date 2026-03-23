@@ -31,3 +31,4 @@ Follow these steps to run the application:
 5. To run the client side, change directory to: chat-app.web
 6. Then, install the required packages using the command: `npm install`
 7. Finally, run it using the command: `npm start`
+"# Chat-Application" 
